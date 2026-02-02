@@ -1,0 +1,120 @@
+<!DOCTYPE html><html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>For Izzy 💖</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background: linear-gradient(135deg, #ff6fae, #ffd1e8);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      overflow: hidden;
+    }
+    body.fullscreen {
+      background: linear-gradient(135deg, #ff4d9d, #ffb6d5);
+    }
+    .card {
+      background: white;
+      padding: 30px 25px;
+      border-radius: 20px;
+      text-align: center;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+      max-width: 350px;
+      animation: pop 0.8s ease;
+      position: relative;
+      z-index: 2;
+    }
+    h1 { color: #ff2f7a; margin-bottom: 10px; }
+    p { font-size: 18px; color: #333; }
+    .btns { margin-top: 25px; }
+    button {
+      border: none; padding: 12px 20px; border-radius: 30px;
+      font-size: 16px; cursor: pointer; margin: 5px;
+    }
+    .yes { background: #ff2f7a; color: white; }
+    .no { background: #ffd1e8; }
+    #response { margin-top: 20px; font-size: 20px; color: #ff2f7a; display: none; }/* Floating hearts */
+.hearts { position: fixed; inset: 0; pointer-events: none; z-index: 1; }
+.heart {
+  position: absolute; width: 14px; height: 14px; background: #ff2f7a;
+  transform: rotate(45deg); animation: floatUp 6s linear infinite;
+  opacity: 0.8;
+}
+.heart::before, .heart::after {
+  content: ''; position: absolute; width: 14px; height: 14px; background: #ff2f7a;
+  border-radius: 50%;
+}
+.heart::before { left: -7px; }
+.heart::after { top: -7px; }
+
+@keyframes floatUp {
+  0% { transform: translateY(100vh) rotate(45deg); opacity: 0; }
+  10% { opacity: 0.9; }
+  100% { transform: translateY(-10vh) rotate(45deg); opacity: 0; }
+}
+@keyframes pop { 0% { transform: scale(0.7); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
+
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Hey Izzy 💕</h1>
+    <p>There’s something special I want to ask you…</p>
+    <p><strong>Will you be my Valentine? 🌹</strong></p><div class="btns">
+  <button class="yes" onclick="sayYes()">Yes 💖</button>
+  <button class="no" onclick="sayNo()">No 🙈</button>
+</div>
+
+<div id="response"></div>
+
+  </div>  <script>
+    function sayYes() {
+      const res = document.getElementById('response');
+      const happy = document.getElementById('happyMusic');
+      enterLoveMode();
+      res.style.display = 'block';
+      res.innerHTML = 'YESSS! 💖 — From Muhammad 💘';
+      happy.currentTime = 0;
+      happy.play();
+    }
+    function sayNo() {
+      const res = document.getElementById('response');
+      const romantic = document.getElementById('romanticMusic');
+      enterLoveMode();
+      res.style.display = 'block';
+      res.innerHTML = 'Okay 😊 Let the Afro‑romance vibes speak for my heart 💞🎶';
+      romantic.currentTime = 0;
+      romantic.play();
+    }
+    function enterLoveMode(){
+      document.body.classList.add('fullscreen');
+      spawnHearts();
+    }
+    function spawnHearts(){
+      const container = document.querySelector('.hearts');
+      if(container.childElementCount > 0) return;
+      for(let i=0;i<30;i++){
+        const h = document.createElement('div');
+        h.className = 'heart';
+        h.style.left = Math.random()*100 + 'vw';
+        h.style.animationDelay = (Math.random()*5) + 's';
+        h.style.animationDuration = (4 + Math.random()*4) + 's';
+        container.appendChild(h);
+      }
+    }
+  </script>  <audio id="romanticMusic" loop>
+    <source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_5c2c8a0a7f.mp3" type="audio/mpeg">
+  </audio>
+  <div class="hearts"></div>
+  <audio id="romanticMusic" loop>
+    <source src="https://cdn.pixabay.com/download/audio/2023/08/21/audio_7b9f1b5b3a.mp3" type="audio/mpeg">
+  </audio>
+  <audio id="happyMusic" loop>
+    <source src="https://cdn.pixabay.com/download/audio/2022/11/23/audio_0f2f6c7a7a.mp3" type="audio/mpeg">
+  </audio>
+</body>
+</html>
